@@ -1,3 +1,14 @@
 <div class="main-content">
   <a routerLink="/create"><button>Создать новую статью</button></a>
 </div>
+
+<div class="data-user">
+  @for (single_text of texts; track single_text) {
+    <div class="data-user__inner">
+      <div class="data-user__article">
+        <p>{{ single_text.value }}</p>
+      </div>
+      <button (click)="deleteArticle(single_text.id)" class="button-delete">Удалить</button>
+    </div>
+  }
+</div>

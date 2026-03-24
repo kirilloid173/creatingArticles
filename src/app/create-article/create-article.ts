@@ -24,7 +24,14 @@ export class CreateArticle {
   saveTextData(newText: string) {
     const localData = localStorage.getItem('textsUser');
     let texts = localData ? JSON.parse(localData) : [];
-    texts.push(newText);
+
+    const newItem = {
+      id: Date.now(),
+      value: newText,
+    };
+
+    texts.push(newItem);
+
     localStorage.setItem('textsUser', JSON.stringify(texts));
   }
 
