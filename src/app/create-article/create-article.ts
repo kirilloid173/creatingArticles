@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-article',
@@ -11,6 +12,7 @@ export class CreateArticle {
   valueText = '';
   error = false;
   errorText = '';
+  constructor(private router: Router) {}
 
   watchText(event: Event): void {
     this.valueText = (event.target as HTMLInputElement).value;
@@ -33,6 +35,8 @@ export class CreateArticle {
     texts.push(newItem);
 
     localStorage.setItem('textsUser', JSON.stringify(texts));
+
+    this.router.navigate(['/']);
   }
 
   validateData(): void {
