@@ -1,13 +1,16 @@
 <div class="main-content" (mousemove)="getMousePosition($event)">
   <h1>Создать запись</h1>
-  <textarea
+  <div
+    #editor
+    contenteditable="true"
     name="userText"
+    class="editor"
     id="userText"
     (input)="watchText($event)"
     [class.error]="error"
     (mousedown)="startShowColorPicker()"
     (mouseup)="freezeColorPicker()"
-  ></textarea>
+  ></div>
   @if (error && errorText.length) {
     <p>{{ errorText }}</p>
   }

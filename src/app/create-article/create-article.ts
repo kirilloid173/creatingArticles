@@ -22,12 +22,10 @@ export class CreateArticle {
   freezeColorPicker() {}
 
   startShowColorPicker() {
-    if (this.valueText.length) {
-      setTimeout(() => {
-        this.positionPickerX = this.positionMouseX;
-        this.positionPickerY = this.positionMouseY;
-        this.hideColorPicker = false;
-      }, 500);
+    if (this.valueText) {
+      this.positionPickerX = this.positionMouseX;
+      this.positionPickerY = this.positionMouseY;
+      this.hideColorPicker = false;
     }
   }
 
@@ -37,7 +35,8 @@ export class CreateArticle {
   }
 
   watchText(event: Event): void {
-    this.valueText = (event.target as HTMLInputElement).value;
+    this.valueText = (event.target as HTMLDivElement).innerHTML;
+    console.log(this.valueText);
   }
 
   showError(errorText: string): void {
