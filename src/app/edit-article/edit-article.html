@@ -1,15 +1,33 @@
 <div class="main-content">
   <h1>Редактировать запись</h1>
-  <textarea
+  <div
+    #editor
+    contenteditable="true"
     name="userText"
+    class="editor"
     id="userText"
     (input)="watchText($event)"
     [class.error]="error"
-    [value]="valueText"
-  ></textarea>
+    (mousedown)="startShowColorPicker()"
+    (mouseup)="saveSelection()"
+    (keyup)="saveSelection()"
+    (mousemove)="getMousePosition($event)"
+  ></div>
   @if (error && errorText.length) {
     <p>{{ errorText }}</p>
   }
   <button class="button-accept" (click)="validateRewriteData()">Подтвердить</button>
   <a routerLink="/"><button>Вернуться назад</button></a>
+</div>
+<div
+  class="color-picker"
+  [class.hide]="hideColorPicker"
+  [style.left.px]="positionPickerX - 150"
+  [style.top.px]="positionPickerY + 20"
+>
+  <div class="color-picker__red" (mousedown)="applyColor($event, 'red')"></div>
+  <div class="color-picker__blue" (mousedown)="applyColor($event, 'blue')"></div>
+  <div class="color-picker__green" (mousedown)="applyColor($event, 'green')"></div>
+  <div class="color-picker__yellow" (mousedown)="applyColor($event, 'yellow')"></div>
+  <div class="color-picker__purple" (mousedown)="applyColor($event, 'purple')"></div>
 </div>

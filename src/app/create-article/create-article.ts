@@ -24,7 +24,6 @@ export class CreateArticle {
 
   constructor(private router: Router) {}
 
-  freezeColorPicker() {}
 
   startShowColorPicker() {
     if (this.valueText) {
