@@ -8,6 +8,7 @@
       <div class="data-user__article">
         <p>{{ single_text.value }}</p>
       </div>
+      <button (click)="editArticle(single_text.id)" class="button-edit">Редактировать</button>
       <button (click)="deleteArticle(single_text.id)" class="button-delete">Удалить</button>
     </div>
   }

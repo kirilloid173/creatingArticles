@@ -1,0 +1,44 @@
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 300px auto;
+}
+
+.main-content button {
+  background: rgb(60, 80, 181);
+  border-radius: 20px;
+  border: none;
+  color: white;
+  font-size: 20px;
+  padding: 10px 24px;
+}
+
+.main-content .button-accept {
+  margin: 25px 0px;
+  background: rgb(60, 116, 181);
+}
+
+.main-content button:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.main-content textarea {
+  border: 3px solid black;
+  border-radius: 20px;
+  padding: 16px;
+  font-size: 16px;
+  width: 25%;
+}
+
+.main-content textarea.error {
+  border: 3px solid red;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

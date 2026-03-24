@@ -1,0 +1,15 @@
+<div class="main-content">
+  <h1>Редактировать запись</h1>
+  <textarea
+    name="userText"
+    id="userText"
+    (input)="watchText($event)"
+    [class.error]="error"
+    [value]="valueText"
+  ></textarea>
+  @if (error && errorText.length) {
+    <p>{{ errorText }}</p>
+  }
+  <button class="button-accept" (click)="validateRewriteData()">Подтвердить</button>
+  <a routerLink="/"><button>Вернуться назад</button></a>
+</div>

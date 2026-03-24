@@ -67,7 +67,13 @@ button.button-delete {
   color: white;
 }
 
-button.button-delete:hover {
+button.button-edit {
+  background-color: rgb(30, 70, 230);
+  color: white;
+}
+
+button.button-delete:hover,
+button.button-edit:hover {
   cursor: pointer;
   text-decoration: underline;
 }
