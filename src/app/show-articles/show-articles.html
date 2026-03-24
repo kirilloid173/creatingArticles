@@ -6,7 +6,7 @@
   @for (single_text of texts; track single_text) {
     <div class="data-user__inner">
       <div class="data-user__article">
-        <p>{{ single_text.value }}</p>
+        <p [innerHTML]="single_text.safeValue"></p>
       </div>
       <button (click)="editArticle(single_text.id)" class="button-edit">Редактировать</button>
       <button (click)="deleteArticle(single_text.id)" class="button-delete">Удалить</button>

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 interface Article {
   id: number;
-  value: string;
+  safeValue: string;
 }
 
 @Component({
@@ -15,11 +16,18 @@ interface Article {
 })
 export class ShowArticles {
   texts: Article[] = [];
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private sanitizer: DomSanitizer,
+  ) {}
 
   ngOnInit() {
     const dataUser = localStorage.getItem('textsUser');
-    this.texts = dataUser ? JSON.parse(dataUser) : [];
+    const parsedData = dataUser ? JSON.parse(dataUser) : [];
+    this.texts = parsedData.map((item: any) => ({
+      ...item,
+      safeValue: this.sanitizer.bypassSecurityTrustHtml(item.value),
+    }));
   }
 
   deleteArticle(articleId: number) {
