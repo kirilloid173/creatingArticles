@@ -10,6 +10,9 @@
     [class.error]="error"
     (mousedown)="startShowColorPicker()"
     (mouseup)="freezeColorPicker()"
+    (mouseup)="saveSelection()"
+    (keyup)="saveSelection()"
+    (mousemove)="getMousePosition($event)"
   ></div>
   @if (error && errorText.length) {
     <p>{{ errorText }}</p>
@@ -23,9 +26,9 @@
   [style.left.px]="positionPickerX - 150"
   [style.top.px]="positionPickerY + 20"
 >
-  <div class="color-picker__red"></div>
-  <div class="color-picker__blue"></div>
-  <div class="color-picker__green"></div>
-  <div class="color-picker__yellow"></div>
-  <div class="color-picker__purple"></div>
+  <div class="color-picker__red" (mousedown)="applyColor($event, 'red')"></div>
+  <div class="color-picker__blue" (mousedown)="applyColor($event, 'blue')"></div>
+  <div class="color-picker__green" (mousedown)="applyColor($event, 'green')"></div>
+  <div class="color-picker__yellow" (mousedown)="applyColor($event, 'yellow')"></div>
+  <div class="color-picker__purple" (mousedown)="applyColor($event, 'purple')"></div>
 </div>

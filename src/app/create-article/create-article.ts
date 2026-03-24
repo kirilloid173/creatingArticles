@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 
@@ -9,6 +9,8 @@ import { Router } from '@angular/router';
   styleUrl: './create-article.css',
 })
 export class CreateArticle {
+  @ViewChild('editor', { static: true }) editor!: ElementRef<HTMLDivElement>;
+
   valueText = '';
   error = false;
   errorText = '';
@@ -17,6 +19,9 @@ export class CreateArticle {
   positionPickerX = 0;
   positionPickerY = 0;
   hideColorPicker = true;
+
+  savedRange: Range | null = null;
+
   constructor(private router: Router) {}
 
   freezeColorPicker() {}
@@ -36,7 +41,44 @@ export class CreateArticle {
 
   watchText(event: Event): void {
     this.valueText = (event.target as HTMLDivElement).innerHTML;
-    console.log(this.valueText);
+  }
+
+  saveSelection(): void {
+    const selection = window.getSelection();
+
+    if (!selection || selection.rangeCount === 0) return;
+
+    const range = selection.getRangeAt(0);
+
+    if (this.editor.nativeElement.contains(range.commonAncestorContainer)) {
+      this.savedRange = range.cloneRange();
+    }
+  }
+
+  applyColor(event: MouseEvent, color: string): void {
+    event.preventDefault();
+
+    const selection = window.getSelection();
+    if (!selection || !this.savedRange) return;
+
+    selection.removeAllRanges();
+    selection.addRange(this.savedRange);
+
+    const range = selection.getRangeAt(0);
+    if (range.collapsed) return;
+
+    const span = document.createElement('span');
+    span.style.color = color;
+
+    const selectedContent = range.extractContents();
+    span.appendChild(selectedContent);
+    range.insertNode(span);
+
+    this.valueText = this.editor.nativeElement.innerHTML;
+    this.hideColorPicker = true;
+
+    selection.removeAllRanges();
+    this.savedRange = null;
   }
 
   showError(errorText: string): void {
