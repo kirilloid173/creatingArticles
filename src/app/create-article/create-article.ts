@@ -12,18 +12,20 @@ export class CreateArticle {
   @ViewChild('editor', { static: true }) editor!: ElementRef<HTMLDivElement>;
 
   valueText = '';
+
   error = false;
   errorText = '';
+
   positionMouseX = 0;
   positionMouseY = 0;
   positionPickerX = 0;
   positionPickerY = 0;
+
   hideColorPicker = true;
 
   savedRange: Range | null = null;
 
   constructor(private router: Router) {}
-
 
   startShowColorPicker() {
     if (this.valueText) {
@@ -58,9 +60,11 @@ export class CreateArticle {
     event.preventDefault();
 
     const selection = window.getSelection();
+
     if (!selection || !this.savedRange) return;
 
     selection.removeAllRanges();
+
     selection.addRange(this.savedRange);
 
     const range = selection.getRangeAt(0);
