@@ -1,14 +1,28 @@
-<div class="main-content">
+<div class="main-content" (mousemove)="getMousePosition($event)">
   <h1>Создать запись</h1>
   <textarea
     name="userText"
     id="userText"
     (input)="watchText($event)"
     [class.error]="error"
+    (mousedown)="startShowColorPicker()"
+    (mouseup)="freezeColorPicker()"
   ></textarea>
   @if (error && errorText.length) {
     <p>{{ errorText }}</p>
   }
   <button class="button-accept" (click)="validateData()">Подтвердить</button>
   <a routerLink="/"><button>Вернуться назад</button></a>
+</div>
+<div
+  class="color-picker"
+  [class.hide]="hideColorPicker"
+  [style.left.px]="positionPickerX - 150"
+  [style.top.px]="positionPickerY + 20"
+>
+  <div class="color-picker__red"></div>
+  <div class="color-picker__blue"></div>
+  <div class="color-picker__green"></div>
+  <div class="color-picker__yellow"></div>
+  <div class="color-picker__purple"></div>
 </div>

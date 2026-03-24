@@ -12,7 +12,29 @@ export class CreateArticle {
   valueText = '';
   error = false;
   errorText = '';
+  positionMouseX = 0;
+  positionMouseY = 0;
+  positionPickerX = 0;
+  positionPickerY = 0;
+  hideColorPicker = true;
   constructor(private router: Router) {}
+
+  freezeColorPicker() {}
+
+  startShowColorPicker() {
+    if (this.valueText.length) {
+      setTimeout(() => {
+        this.positionPickerX = this.positionMouseX;
+        this.positionPickerY = this.positionMouseY;
+        this.hideColorPicker = false;
+      }, 500);
+    }
+  }
+
+  getMousePosition(event: MouseEvent): void {
+    this.positionMouseX = event.clientX;
+    this.positionMouseY = event.clientY;
+  }
 
   watchText(event: Event): void {
     this.valueText = (event.target as HTMLInputElement).value;
@@ -23,7 +45,7 @@ export class CreateArticle {
     this.error = true;
   }
 
-  saveTextData(newText: string) {
+  saveTextData(newText: string): void {
     const localData = localStorage.getItem('textsUser');
     let texts = localData ? JSON.parse(localData) : [];
 
